@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>LANRONG · 记忆中枢</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--line:#24344d;--muted:#91a4c0;--cyan:#63e6e2;--white:#eef5ff;--green:#8be0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#17304a 0,transparent 45%),var(--bg);color:var(--white);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{letter-spacing:.18em;color:var(--cyan);font-size:13px;font-weight:800}.pill{border:1px solid #31536a;border-radius:99px;padding:5px 10px;color:var(--green);font-size:12px}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:32px 0 12px;letter-spacing:-.04em}h1 span{color:var(--cyan)}.lead{color:var(--muted);max-width:680px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#121e31,#0d1524);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.wide{grid-column:1/-1}.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--cyan);font-weight:700}.card h2{font-size:18px;margin:6px 0 8px}.muted{color:var(--muted)}.big{font-size:25px;font-weight:750;overflow-wrap:anywhere}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}a.btn{display:inline-block;text-decoration:none;color:#06121a;background:var(--cyan);font-weight:750;padding:10px 14px;border-radius:10px}a.secondary{background:transparent;color:var(--white);border:1px solid var(--line)}
+.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item a{color:var(--white);text-decoration:none;font-weight:650}.item small{display:block;color:var(--muted);margin-top:3px}.status{font-size:13px;color:var(--muted)}.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.step{border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#d9e8fa}.arrow{color:var(--cyan)}footer{margin-top:22px;color:var(--muted);font-size:12px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:22px 14px 38px}}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">LANRONG / MEMORY HUB</div><div class="pill">PUBLIC · READ ONLY</div></div>
+<h1>让每个 AI，<span>接续同一份工作。</span></h1>
+<p class="lead">跨 AI 记忆协作的入口。所有记忆变更先形成提案，经你确认后才保存；这个公开页面只展示项目状态，不承载私人记忆。</p>
+<div class="grid">
+<section class="card"><div class="eyebrow">REPOSITORY</div><h2>项目仓库</h2><div class="big" id="repo-name">lanjian73/lanrong</div><p class="muted" id="repo-meta">正在读取 GitHub 状态…</p><div class="actions"><a class="btn" href="https://github.com/lanjian73/lanrong" target="_blank" rel="noreferrer">打开 GitHub 仓库</a></div></section>
+<section class="card"><div class="eyebrow">APPROVAL FIRST</div><h2>记忆保存原则</h2><div class="big">先提议，再确认</div><p class="muted">AI 可以提出新增、修改或删除建议；未经本人明确确认，不写入共享记忆。</p></section>
+<section class="card wide"><div class="eyebrow">REVIEW QUEUE</div><h2>待审核的工作</h2><div id="prs" class="status">正在读取公开提案…</div><p class="muted">此处展示仓库公开的 Pull Request，不会自动合并任何内容。</p></section>
+<section class="card"><div class="eyebrow">AI CONNECTIONS</div><h2>AI 接入状态</h2><p>ChatGPT <span class="muted">· 规范待接入</span></p><p>Codex <span class="muted">· 本地配置待接入</span></p><p>OpenClaw <span class="muted">· 本地配置待接入</span></p></section>
+<section class="card"><div class="eyebrow">SYNC FLOW</div><h2>协作流程</h2><div class="flow"><span class="step">AI 提议</span><span class="arrow">→</span><span class="step">你审核</span><span class="arrow">→</span><span class="step">确认保存</span><span class="arrow">→</span><span class="step">各端同步</span></div></section>
+</div>
+<footer>LANRONG · 手机友好版只读仪表盘 · 页面数据来自 GitHub 公共接口。请勿在公开仓库提交私人信息或凭据。</footer>
+</main>
+<script>
+const owner="lanjian73",repo="lanrong",base="https://api.github.com/repos/"+owner+"/"+repo;
+async function load(){try{const [r,p]=await Promise.all([fetch(base),fetch(base+"/pulls?state=open&per_page=10")]);if(!r.ok||!p.ok)throw Error("GitHub 暂时无法读取");const d=await r.json(),prs=await p.json();document.getElementById("repo-meta").textContent=(d.private?"Private":"Public")+" 仓库 · 默认分支 "+d.default_branch+" · 最近更新 "+new Date(d.updated_at).toLocaleDateString("zh-CN");const el=document.getElementById("prs");if(!prs.length){el.textContent="目前没有开放中的审核提案。";return}el.innerHTML=prs.map(x=>'<div class="item"><a href="'+x.html_url+'" target="_blank" rel="noreferrer">#'+x.number+" · "+escapeHtml(x.title)+'</a><small>'+ (x.draft?"草稿待审核":"开放审核")+" · "+new Date(x.updated_at).toLocaleString("zh-CN")+"</small></div>").join("")}catch(e){document.getElementById("repo-meta").textContent="暂时无法连接 GitHub；请稍后刷新。";document.getElementById("prs").textContent=e.message}}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}load();
+</script></body></html>
